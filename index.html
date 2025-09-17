@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dazzle Dreams - Jemalia Khairany</title>
+<style>
+/* Reset & Base */
+body, html {margin:0; padding:0; font-family: 'Poppins', sans-serif; background-color: #fffaf0; color: #333;}
+a{text-decoration:none; color: inherit;}
+h1,h2,h3{color:#b8860b;}
+/* Header */
+header{background:#fffaf0; padding:30px 20px; text-align:center; box-shadow:0 3px 10px rgba(0,0,0,0.05);}
+nav{display:flex; justify-content:center; gap:30px; margin-top:15px; font-weight:600;}
+nav a:hover{color:#daa520;}
+/* Slider */
+.slider{position:relative; max-width:1000px; margin:auto; overflow:hidden; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.1);}
+.slides{display:flex; transition:0.7s ease-in-out;}
+.slides img{width:100%; border-radius:20px;}
+/* Products */
+.products{display:flex; flex-wrap:wrap; justify-content:center; gap:25px; padding:30px;}
+.product-card{background:white; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.1); width:260px; text-align:center; padding:20px; transition: transform 0.4s;}
+.product-card:hover{transform: translateY(-10px);}
+.product-card img{width:100%; border-radius:15px; transition: transform 0.3s;}
+.product-card img:hover{transform: scale(1.05);}
+.product-card button{margin-top:15px; padding:12px 25px; border:none; border-radius:12px; background-color:#b8860b; color:white; cursor:pointer; font-weight:600; transition:0.3s;}
+.product-card button:hover{background-color:#daa520;}
+/* Cart */
+.cart{position:fixed; top:20px; right:20px; background:#b8860b; color:white; padding:15px 25px; border-radius:50px; cursor:pointer; z-index:1000; font-weight:bold; box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+/* Testimonials */
+.testimonials{padding:60px 20px; background:#fff8e1; text-align:center;}
+.testimonial{margin:25px auto; font-style:italic; max-width:700px; font-size:1.1em; opacity:0; transform: translateY(20px); transition: all 0.8s ease;}
+.testimonial.show{opacity:1; transform: translateY(0);}
+/* Checkout */
+.checkout-form{max-width:450px; margin:auto; padding:25px; background:white; border-radius:20px; box-shadow:0 8px 25px rgba(0,0,0,0.1);}
+.checkout-form input, .checkout-form button{width:100%; margin:12px 0; padding:12px; border-radius:12px; border:1px solid #ccc; font-size:1em;}
+.checkout-form button{background:#b8860b; color:white; border:none; font-weight:600; cursor:pointer; transition:0.3s;}
+.checkout-form button:hover{background:#daa520;}
+/* Footer */
+footer{padding:25px; text-align:center; background:#fffaf0; box-shadow:0 -3px 10px rgba(0,0,0,0.05); font-size:0.9em;}
+</style>
+</head>
+<body>
+<header>
+<h1>Dazzle Dreams</h1>
+<p>Elegance & Dreamy Dresses by Jemalia Khairany</p>
+<nav>
+<a href="#slider">Home</a>
+<a href="#products">Shop</a>
+<a href="#testimonials">Testimonials</a>
+<a href="#checkout">Checkout</a>
+</nav>
+</header>
+<div class="cart">🛒 <span id="cart-count">0</span></div>
+<!-- Slider -->
+<div id="slider" class="slider">
+<div class="slides">
+<img src="https://source.unsplash.com/1000x400/?dress,fashion,1" alt="Dress 1">
+<img src="https://source.unsplash.com/1000x400/?dress,fashion,2" alt="Dress 2">
+<img src="https://source.unsplash.com/1000x400/?dress,fashion,3" alt="Dress 3">
+</div>
+</div>
+<!-- Products -->
+<section id="products" class="products">
+<div class="product-card">
+<img src="https://source.unsplash.com/260x260/?dress,1" alt="Dress A">
+<h3>Elegant Evening Dress</h3>
+<p>$120</p>
+<button onclick="addToCart('Elegant Evening Dress', 120)">Add to Cart</button>
+</div>
+<div class="product-card">
+<img src="https://source.unsplash.com/260x260/?dress,2" alt="Dress B">
+<h3>Luxury Cocktail Dress</h3>
+<p>$95</p>
+<button onclick="addToCart('Luxury Cocktail Dress', 95)">Add to Cart</button>
+</div>
+<div class="product-card">
+<img src="https://source.unsplash.com/260x260/?dress,3" alt="Dress C">
+<h3>Summer Floral Dress</h3>
+<p>$80</p>
+<button onclick="addToCart('Summer Floral Dress', 80)">Add to Cart</button>
+</div>
+</section>
+<!-- Testimonials -->
+<section id="testimonials" class="testimonials">
+<h2>What Our Customers Say</h2>
+<div class="testimonial">"Absolutely loved my dress! Quality is amazing." - Maria S.</div>
+<div class="testimonial">"Fast shipping and beautiful design. Highly recommend!" - Clara T.</div>
+<div class="testimonial">"Dazzle Dreams never disappoints. Elegant pieces." - Lisa K.</div>
+</section>
+<!-- Checkout -->
+<section id="checkout">
+<h2 style="text-align:center;">Checkout</h2>
+<form class="checkout-form" onsubmit="alert('Thank you for your purchase!'); return false;">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Address" required>
+<input type="number" placeholder="Phone" required>
+<button type="submit">Place Order</button>
+</form>
+</section>
+<footer>
+<p>&copy; 2025 Dazzle Dreams | Jemalia Khairany</p>
+</footer>
+<script>
+// Slider Animation
+let index = 0;
+const slides = document.querySelector('.slides');
+const totalSlides = slides.children.length;
+function showNextSlide(){
+  index++;
+  if(index>=totalSlides) index=0;
+  slides.style.transform = `translateX(${-index*100}%)`;
+}
+setInterval(showNextSlide, 3000);
+// Cart Logic
+let cartCount = 0;
+function addToCart(name, price){
+  cartCount++;
+  document.getElementById('cart-count').innerText = cartCount;
+  alert(`${name} added to cart!`);
+}
+// Testimonial Animation
+const testimonials = document.querySelectorAll('.testimonial');
+function showTestimonials(){
+  testimonials.forEach((t, i)=>{
+    setTimeout(()=>{t.classList.add('show');}, i*400);
+  });
+}
+window.onload = showTestimonials;
+</script>
+</body>
+</html>
